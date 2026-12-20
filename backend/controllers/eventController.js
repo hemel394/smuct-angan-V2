@@ -37,3 +37,19 @@ export const deleteEvent = async (req, res) => {
   if (!event) { res.status(404); throw new Error('Event not found'); }
   res.json({ message: 'Event deleted' });
 };
+
+export const searchEvents = async (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (!q) { res.status(400); throw new Error('Query q is required'); }
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp(safe, 'i');
+  res.json(await Event.find({ $or: [{ title: rx }, { location: rx }, { category: rx }] }));
+};
+
+export const searchEvents = async (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (!q) { res.status(400); throw new Error('Query q is required'); }
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp(safe, 'i');
+  res.json(await Event.find({ $or: [{ title: rx }, { location: rx }, { category: rx }] }));
+};
