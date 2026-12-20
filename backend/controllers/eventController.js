@@ -46,10 +46,3 @@ export const searchEvents = async (req, res) => {
   res.json(await Event.find({ $or: [{ title: rx }, { location: rx }, { category: rx }] }));
 };
 
-export const searchEvents = async (req, res) => {
-  const q = (req.query.q || '').trim();
-  if (!q) { res.status(400); throw new Error('Query q is required'); }
-  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const rx = new RegExp(safe, 'i');
-  res.json(await Event.find({ $or: [{ title: rx }, { location: rx }, { category: rx }] }));
-};

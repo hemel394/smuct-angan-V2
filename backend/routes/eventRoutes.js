@@ -6,7 +6,6 @@ const router = express.Router();
 
 router.get('/', getEvents);
 router.get('/search', searchEvents);
-router.get('/search', searchEvents);
 router.get('/:id', getEventById);
 router.post('/', protect, admin, createEvent);
 router.put('/:id', protect, admin, updateEvent);
