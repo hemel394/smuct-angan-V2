@@ -6,6 +6,7 @@ const eventSchema = new mongoose.Schema({
   date:        { type: Date, required: true },
   location:    { type: String, required: true },
   category:    { type: String, default: 'general' },
+  organizer: { type: String, default: '' },
   seats:       { type: Number, required: true, min: 1 },
   createdBy:   { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 }, { timestamps: true });

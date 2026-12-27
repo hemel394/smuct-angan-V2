@@ -2,7 +2,7 @@ import Event from '../models/Event.js';
 import Registration from '../models/Registration.js';
 
 const pick = (b) => ({
-  title: b.title, description: b.description, date: b.date,
+  title: b.title, organizer: b.organizer, description: b.description, date: b.date,
   location: b.location, category: b.category, seats: b.seats,
 });
 
